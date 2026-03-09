@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>С 8 Марта!</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .falling-heart {
+            position: absolute;
+            top: -10vh;
+            user-select: none;
+            will-change: transform;
+            filter: drop-shadow(0 2px 4px rgba(255, 0, 0, 0.1));
+            z-index: 0;
+        }
+
+        .glass-card {
+            width: 300px;
+            height: 400px;
+            max-width: 90vw;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.5),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 0 0px 0px rgba(255, 255, 255, 0);
+            position: relative;
+            overflow: hidden;
+            
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.8),
+                transparent
+            );
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.8),
+                transparent,
+                rgba(255, 255, 255, 0.3)
+            );
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .img-container {
+            width: 170px;
+            height: 170px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.2);
+            background: rgba(255, 255, 255, 0.5);
+            position: relative;
+        }
+
+        .gif-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+
+        .message-text {
+            color: #d63384;
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+            min-height: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            letter-spacing: -0.3px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            position: relative;
+            width: 100%;
+            justify-content: center;
+            height: 48px;
+        }
+
+        .btn {
+            width: 100px;
+            height: 48px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-ok {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 117, 140, 0.4);
+            z-index: 20;
+        }
+
+        .btn-ok:active {
+            transform: scale(0.92);
+        }
+
+        .btn-no-wrapper {
+            width: 100px;
+            height: 48px;
+            position: relative;
+        }
+
+        .btn-no {
+            background: white;
+            color: #ff85a2;
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 20;
+            transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                        top 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+                        transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: left, top, transform;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            color: #5d3a50;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 50;
+            transition: transform 0.2s ease, background 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .watermark:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .watermark:active {
+            transform: scale(0.95);
+        }
+
+        .watermark span {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #d63384;
+            letter-spacing: -0.5px;
+        }
+
+        .pop-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+            z-index: 100;
+            animation: popUp 0.8s forwards;
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0) translateY(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.5) translateY(-50px); opacity: 0; }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <div class="glass-card">
+        <div class="img-container">
+            <img src="https://c.tenor.com/_auAvlvyIvIAAAAC/tenor.gif" alt="Cute Cat" class="gif-img" id="main-gif">
+        </div>
+
+        <div class="message-text" id="message">
+            <div>Девочки,</div>
+            <div>с 8 Марта!! 🌸</div>
+        </div>
+
+        <div class="btn-group" id="btn-group">
+            <button class="btn btn-ok" id="btn-ok">ОК</button>
+            <div class="btn-no-wrapper">
+                <button class="btn btn-no" id="btn-no">НЕ</button>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://t.me/weeaave" target="_blank" class="watermark">
+        dev: <span>weeaave</span>
+    </a>
+
+    <script>
+        const bgContainer = document.getElementById('bg-hearts');
+        const btnNo = document.getElementById('btn-no');
+        const btnOk = document.getElementById('btn-ok');
+        const message = document.getElementById('message');
+        const mainGif = document.getElementById('main-gif');
+
+        const img1 = "https://c.tenor.com/_auAvlvyIvIAAAAC/tenor.gif";
+        const img2 = "https://c.tenor.com/ZP3W1EEYpIYAAAAC/tenor.gif";
+        
+        const preloadImg = new Image();
+        preloadImg.src = img2;
+
+        function createHeart() {
+            if (bgContainer.children.length > 30) return;
+
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerText = '❤️';
+            
+            const startLeft = Math.random() * 100;
+            const duration = Math.random() * 3 + 4; 
+            const size = Math.random() * 1.5 + 0.8; 
+
+            heart.style.left = startLeft + 'vw';
+            heart.style.fontSize = size + 'rem';
+            heart.style.animation = `fall ${duration}s linear forwards`;
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+
+            bgContainer.appendChild(heart);
+
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+        
+        setInterval(createHeart, 300);
+        for(let i=0; i<15; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+
+        let isFirstMove = true;
+
+        function moveButton() {
+            // Используем clientWidth/Height для точных размеров видимой области браузера
+            const w = document.documentElement.clientWidth;
+            const h = document.documentElement.clientHeight;
+            
+            const btnW = 100; // Фиксированный размер для плавности
+            const btnH = 48;
+            const padding = 20;
+
+            if (isFirstMove) {
+                const rect = btnNo.getBoundingClientRect();
+                document.body.appendChild(btnNo);
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = rect.left + 'px';
+                btnNo.style.top = rect.top + 'px';
+                btnNo.style.margin = '0';
+                isFirstMove = false;
+                // Принудительный рефлоу, чтобы кнопка сначала зафиксировалась на месте
+                btnNo.offsetHeight; 
+            }
+
+            const minX = padding;
+            const maxX = w - btnW - padding;
+            const minY = padding;
+            const maxY = h - btnH - padding;
+            
+            // Защита: гарантируем, что minX не больше maxX
+            const safeMaxX = Math.max(minX, maxX);
+            const safeMaxY = Math.max(minY, maxY);
+            
+            const randomX = minX + Math.random() * (safeMaxX - minX);
+            const randomY = minY + Math.random() * (safeMaxY - minY);
+
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+            
+            const rotate = (Math.random() - 0.5) * 20;
+            btnNo.style.transform = `rotate(${rotate}deg)`;
+        }
+
+        btnNo.addEventListener('mouseenter', moveButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); 
+            moveButton();
+        });
+
+        btnOk.addEventListener('click', () => {
+            message.innerHTML = '<div>Ура!</div><div>С праздником! ✨</div>';
+            
+            mainGif.style.opacity = '0';
+            setTimeout(() => {
+                mainGif.src = img2;
+                mainGif.style.opacity = '1';
+            }, 200);
+
+            btnOk.style.opacity = '0';
+            btnOk.style.pointerEvents = 'none';
+            btnNo.style.opacity = '0';
+            btnNo.style.pointerEvents = 'none';
+
+            for(let i=0; i<60; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerText = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.bottom = '-50px';
+                    heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                    heart.style.transition = `transform ${Math.random() * 1.5 + 1}s ease-out, opacity 1.5s`;
+                    heart.style.zIndex = '100';
+                    heart.style.pointerEvents = 'none';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        const x = (Math.random() - 0.5) * 50;
+                        heart.style.transform = `translate(${x}vw, -${Math.random() * 80 + 30}vh) scale(0.5)`;
+                        heart.style.opacity = '0';
+                    }, 50);
+
+                    setTimeout(() => heart.remove(), 2500);
+                }, i * 20);
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('a')) return;
+            
+            const heart = document.createElement('div');
+            heart.classList.add('pop-heart');
+            heart.innerText = '❤️';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 800);
+        });
+
+    </script>
+</body>
+</html>
